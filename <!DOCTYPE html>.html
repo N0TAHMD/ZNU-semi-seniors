@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semi Seniors 2027 - ZNU Batch 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Caveat:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0b1320;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 820px) {
+            .container {
+                grid-template-columns: 360px 1fr;
+                align-items: start;
+            }
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 12px 0 4px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .header p {
+            font-size: 0.92rem;
+            color: #f4b8c8;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: #131f33;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #f4b8c8;
+        }
+
+        .file-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: #1e293b;
+            border: 1.5px dashed #f4b8c8;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .file-btn input {
+            display: none;
+        }
+
+        .sliders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .slider-box {
+            background: #0f172a;
+            padding: 8px 10px;
+            border-radius: 10px;
+        }
+
+        .slider-box span {
+            display: block;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #f4b8c8;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f4b8c8, #e18aa2);
+            color: #0f172a;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            background: #1e293b;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .preview-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            background: #121c2d;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .fallback-box {
+            display: none;
+            margin-top: 16px;
+            text-align: center;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #f4b8c8;
+        }
+
+        .fallback-box img {
+            width: 100%;
+            max-width: 340px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>بوستر Semi Seniors 2027 🩺</h1>
+            <p>طب بشري - جامعة الزقازيق الأهلية | ZNU Batch 3</p>
+        </div>
+
+        <div class="card">
+            <div class="field" id="templateFallbackField" style="display:none;">
+                <label>⚠️ اختر صورة التيمبلت الفارغة أولاً:</label>
+                <label class="file-btn">
+                    <span>📁 رفع صورة التيمبلت الفارغة</span>
+                    <input type="file" id="templateInput" accept="image/*" />
+                </label>
+            </div>
+
+            <div class="field">
+                <label>1. ارفع صورتك الشخصية:</label>
+                <label class="file-btn">
+                    <span>📸 اضغط لاختيار صورتك</span>
+                    <input type="file" id="photoInput" accept="image/*" />
+                </label>
+            </div>
+
+            <div class="field">
+                <label>2. اكتب اسمك (هيظهر بعد :DR):</label>
+                <input type="text" id="nameInput" placeholder="مثال: Ahmed Saeed" maxlength="32" />
+            </div>
+
+            <div class="field">
+                <label>3. ظبّط مكان وحجم صورتك جوه البرواز:</label>
+                <div class="sliders">
+                    <div class="slider-box">
+                        <span>التكبير (Zoom)</span>
+                        <input type="range" id="zoomRange" min="0.5" max="2.5" step="0.02" value="1" />
+                    </div>
+                    <div class="slider-box">
+                        <span>تحريك يمين / شمال</span>
+                        <input type="range" id="xRange" min="-200" max="200" step="2" value="0" />
+                    </div>
+                    <div class="slider-box">
+                        <span>تحريك فوق / تحت</span>
+                        <input type="range" id="yRange" min="-200" max="200" step="2" value="0" />
+                    </div>
+                    <div class="slider-box">
+                        <span>تدوير (Rotate)</span>
+                        <input type="range" id="rotRange" min="-180" max="180" step="1" value="0" />
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="downloadBtn">تحميل البوستر بجودة عالية ⬇️</button>
+            <button class="btn-secondary" id="shareBtn">مشاركة / حفظ في الاستوديو 📱</button>
+
+            <div class="status" id="statusText">جاري تحميل التصميم الأساسي...</div>
+
+            <div class="fallback-box" id="fallbackBox">
+                <p style="font-size:0.85rem; color:#f4b8c8; font-weight:700;">
+                    لو التحميل مبدأش تلقائي، اضغط ضغطة مطولة على الصورة دي واختار "حفظ الصورة":
+                </p>
+                <img id="resultImg" alt="البوستر النهائي" />
+            </div>
+        </div>
+
+        <div class="card preview-wrap">
+            <canvas id="posterCanvas" width="1080" height="1440"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('posterCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let templateImg = null;
+        let userImg = null;
+
+        const state = {
+            name: '',
+            zoom: 1,
+            offsetX: 0,
+            offsetY: 0,
+            rotation: 0
+        };
+
+        // إحداثيات مربع الصورة ومكان الاسم في التصميم الفارغ (نسب مئوية من 1080x1440)
+        const FRAME = {
+            cx: 0.498,     // مركز مربع البولارويد أفقياً
+            cy: 0.483,     // مركز مربع البولارويد رأسياً
+            w: 0.348,      // عرض مربع الصورة الداخلي
+            h: 0.273,      // ارتفاع مربع الصورة الداخلي
+            angleDeg: -1.1 // زاوية ميلان البولارويد
+        };
+
+        const NAME_POS = {
+            x: 0.525,
+            y: 0.631,
+            angleDeg: -1.1
+        };
+
+        function loadTemplateFromPaths(paths) {
+            let index = 0;
+            function tryNext() {
+                if (index >= paths.length) {
+                    document.getElementById('templateFallbackField').style.display = 'block';
+                    document.getElementById('statusText').textContent = 'ارفع صورة التيمبلت الفارغة من الزر بالأعلى للبدء.';
+                    draw();
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    templateImg = img;
+                    document.getElementById('templateFallbackField').style.display = 'none';
+                    document.getElementById('statusText').textContent = 'جاهز! ارفع صورتك واكتب اسمك ثم اضغط تحميل.';
+                    draw();
+                };
+                img.onerror = () => {
+                    index++;
+                    tryNext();
+                };
+                img.src = paths[index];
+            }
+            tryNext();
+        }
+
+        // يبحث تلقائياً عن الصورة بجانب ملف index.html بأي امتداد شائع
+        loadTemplateFromPaths(['template.jpg', 'template.jpeg', 'template.png', 'Template.jpg', 'Template.png']);
+
+        document.getElementById('templateInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    templateImg = img;
+                    document.getElementById('statusText').textContent = 'تم تحميل التيمبلت بنجاح!';
+                    draw();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('photoInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    userImg = img;
+                    state.zoom = 1;
+                    state.offsetX = 0;
+                    state.offsetY = 0;
+                    state.rotation = 0;
+                    document.getElementById('zoomRange').value = 1;
+                    document.getElementById('xRange').value = 0;
+                    document.getElementById('yRange').value = 0;
+                    document.getElementById('rotRange').value = 0;
+                    draw();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('nameInput').addEventListener('input', (e) => {
+            state.name = e.target.value;
+            draw();
+        });
+
+        document.getElementById('zoomRange').addEventListener('input', (e) => {
+            state.zoom = parseFloat(e.target.value);
+            draw();
+        });
+        document.getElementById('xRange').addEventListener('input', (e) => {
+            state.offsetX = parseFloat(e.target.value);
+            draw();
+        });
+        document.getElementById('yRange').addEventListener('input', (e) => {
+            state.offsetY = parseFloat(e.target.value);
+            draw();
+        });
+        document.getElementById('rotRange').addEventListener('input', (e) => {
+            state.rotation = parseFloat(e.target.value);
+            draw();
+        });
+
+        function draw() {
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            if (templateImg) {
+                ctx.drawImage(templateImg, 0, 0, W, H);
+            } else {
+                ctx.fillStyle = '#121c2d';
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#f4b8c8';
+                ctx.font = 'bold 34px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('في انتظار صورة التيمبلت (template.jpg)', W / 2, H / 2);
+            }
+
+            // رسم صورة الطالب داخل إطار البولارويد المائل
+            if (userImg) {
+                const boxW = W * FRAME.w;
+                const boxH = H * FRAME.h;
+                const cx = W * FRAME.cx;
+                const cy = H * FRAME.cy;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate((FRAME.angleDeg * Math.PI) / 180);
+
+                ctx.beginPath();
+                ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
+                ctx.clip();
+
+                ctx.translate(state.offsetX, state.offsetY);
+                ctx.rotate((state.rotation * Math.PI) / 180);
+
+                const baseScale = Math.max(boxW / userImg.width, boxH / userImg.height);
+                const drawW = userImg.width * baseScale * state.zoom;
+                const drawH = userImg.height * baseScale * state.zoom;
+
+                ctx.drawImage(userImg, -drawW / 2, -drawH / 2, drawW, drawH);
+                ctx.restore();
+            }
+
+            // كتابة الاسم فوق النقط بعد DR :
+            if (state.name.trim()) {
+                ctx.save();
+                ctx.translate(W * NAME_POS.x, H * NAME_POS.y);
+                ctx.rotate((NAME_POS.angleDeg * Math.PI) / 180);
+
+                const isArabic = /[\u0600-\u06FF]/.test(state.name);
+                ctx.fillStyle = '#1e293b';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = isArabic
+                    ? '700 32px Cairo, sans-serif'
+                    : '700 42px Caveat, cursive';
+
+                ctx.fillText(state.name.trim(), 0, 0);
+                ctx.restore();
+            }
+        }
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const dataUrl = canvas.toDataURL('image/png');
+            const resultImg = document.getElementById('resultImg');
+            resultImg.src = dataUrl;
+            document.getElementById('fallbackBox').style.display = 'block';
+
+            canvas.toBlob((blob) => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const safeName = (state.name.trim() || 'ZNU_Semi_Senior').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+                a.href = url;
+                a.download = `${safeName}_Batch3.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            }, 'image/png');
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const file = new File([blob], 'ZNU_Semi_Senior_Batch3.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Semi Seniors 2027 - ZNU Batch 3'
+                        });
+                    } catch (err) { }
+                } else {
+                    document.getElementById('downloadBtn').click();
+                }
+            }, 'image/png');
+        });
+
+        draw();
+    </script>
+</body>
+
+</html>
